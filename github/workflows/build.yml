@@ -1,10 +1,11 @@
+
 name: Build MINECALL
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
   workflow_dispatch:
 
 jobs:
@@ -15,23 +16,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK 21
+      - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           java-version: '21'
-          distribution: 'temurin'
+          distribution: temurin
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build with Gradle
+      - name: Compile MINECALL
+        working-directory: minecall-global
         run: |
-          cd minecall-global
-          chmod +x gradlew || true
-          ./gradlew build --no-daemon
+          chmod +x gradlew
+          ./gradlew clean build --no-daemon
 
-      - name: Upload JAR
+      - name: Upload compiled JAR
         uses: actions/upload-artifact@v4
         with:
-          name: minecall-0.7.2
+          name: MINECALL-0.7.2
           path: minecall-global/build/libs/*.jar
+          if-no-files-found: error
